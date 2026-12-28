@@ -19,12 +19,19 @@ filters:
       - column: 'LCSC'
         regex: '^C\d+'
 
+  - name: fix_rotation
+    comment: 'Adjust rotation for JLCPCB (override SRV05-4 SOT-23-6)'
+    type: rot_footprint
+    extend: true
+    rotations:
+      - ['^SOT-23-6_Handsoldering_threenumbered', 0.0]
+
 variants:
   - name: rotated
-    comment: 'A place holder for the built in rotation filter for JLCPCB'
+    comment: 'Rotation filter for JLCPCB'
     type: kibom
     variant: rotated
-    pre_transform: _rot_footprint
+    pre_transform: fix_rotation
 
 outputs:
   ####
